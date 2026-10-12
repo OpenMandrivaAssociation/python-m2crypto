@@ -3,8 +3,8 @@
 
 Name:		python-m2crypto
 Summary:	Crypto and SSL toolkit for Python
-Version:	0.48.0
-Release:	3
+Version:	0.50.0
+Release:	1
 License:	BSD-2-Clause
 Group:		Development/Python
 URL:		https://git.sr.ht/~mcepl/m2crypto
@@ -15,6 +15,7 @@ Source0:	https://git.sr.ht/~mcepl/m2crypto/archive/%{version}.tar.gz#/%{name}-%{
 BuildSystem:	python
 BuildRequires:	pkgconfig(openssl)
 BuildRequires:	pkgconfig(python3)
+BuildRequires:	python%{pyver}dist(packaging)
 BuildRequires:	python%{pyver}dist(pip)
 BuildRequires:	python%{pyver}dist(setuptools)
 BuildRequires:	python%{pyver}dist(wheel)
@@ -33,7 +34,8 @@ HMAC'ing AuthCookies for web session management. FTP/TLS client and
 server. S/MIME. ZServerSSL: A HTTPS server for Zope. ZSmime: An S/MIME
 messenger for Zope.
 
-%prep -a
+%prep
+%autosetup -n m2crypto-%{version}
 # Remove bundled egg-info
 rm -rf src/%{oname}.egg-info
 
@@ -41,6 +43,7 @@ rm -rf src/%{oname}.egg-info
 export LDFLAGS="%{ldflags} -lpython%{py_ver}"
 
 %files
+%license LICENSES/BSD-2-Clause.txt
 %doc README.md
 %{python_sitearch}/%{oname}
 %{python_sitearch}/%{module}-%{version}.dist-info
