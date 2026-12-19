@@ -4,10 +4,10 @@
 Name:		python-m2crypto
 Summary:	Crypto and SSL toolkit for Python
 Version:	0.50.0
-Release:	1
+Release:	2
 License:	BSD-2-Clause
 Group:		Development/Python
-URL:		https://git.sr.ht/~mcepl/m2crypto
+URL:		https://gitlab.com/m2crypto/m2crypto
 Source0:	https://git.sr.ht/~mcepl/m2crypto/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
 # Upstream does not always make releases on pypi coinciding with the gitlab and now sourcehut hosted repo.
 # Source0:	https://files.pythonhosted.org/packages/source/m/%%{module}/%%{module}-%%{version}.tar.gz
